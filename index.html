@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KeyPath piano coach</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">♪</span> KeyPath <small>piano coach</small></div>
+  <div class="song-title" id="songTitle">Pick a song</div>
+  <div class="controls">
+    <button id="btnListen" title="Hear this part (Q)">Listen</button>
+    <button id="btnStart" class="primary" title="Start or pause (Space)">Start</button>
+    <button id="btnRetry" title="Play this part again (R)">Again</button>
+  </div>
+  <div class="pills">
+    <span class="pill" id="pillMidi">MIDI: connecting</span>
+    <button id="btnSettings" class="ghost" title="Settings">Settings</button>
+  </div>
+</header>
+
+<main>
+  <aside class="side">
+    <section class="card coach">
+      <h3>Coach</h3>
+      <p class="suggest" id="suggest"></p>
+      <div class="unit" id="unitLabel">Choose a song to begin.</div>
+      <p class="msg" id="coachMsg"></p>
+    </section>
+
+    <section class="card">
+      <h3>This song</h3>
+      <div class="progress"><div id="songBar"></div></div>
+      <div class="phrases" id="phraseMap"></div>
+      <p class="hint">Click a phrase to practise it next.</p>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="card songs">
+      <h3>Songs <button class="link" id="btnImport">Import MIDI</button></h3>
+      <ul id="songList"></ul>
+    </section>
+  </aside>
+
+  <section class="stage" id="stage">
+    <canvas id="roll"></canvas>
+    <canvas id="piano"></canvas>
+    <div class="overlay hidden" id="overlay">
+      <div class="result">
+        <div class="big" id="resScore"></div>
+        <p id="resMsg"></p>
+        <p class="next" id="resNext"></p>
+        <div class="row">
+          <button id="resAgain">Again</button>
+          <button id="resGo" class="primary">Next</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast hidden" id="toast"></div>
+  </section>
+</main>
+
+<dialog id="dlgSettings">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <fieldset>
+      <legend>Your keyboard</legend>
+      <p class="hint" id="rangeText"></p>
+      <button type="button" id="btnRange">Set range: press lowest key, then highest</button>
+      <label><input type="checkbox" id="optZoom"> Show only the song's part of the keyboard</label>
+    </fieldset>
+    <fieldset>
+      <legend>Playing in</legend>
+      <label><input type="checkbox" id="optPc" checked> PC keys (A to ; play C to E, Z and X change octave)</label>
+      <label><input type="checkbox" id="optMic"> Microphone (piano with a speaker, one note at a time)</label>
+      <label>Microphone delay <input type="range" id="optMicLat" min="0" max="200" step="10"> <span id="micLatVal"></span> ms</label>
+    </fieldset>
+    <fieldset>
+      <legend>Sound and view</legend>
+      <label><input type="checkbox" id="optSound" checked> Piano sound from the app (turn off if your keyboard has speakers)</label>
+      <label><input type="checkbox" id="optClick" checked> Metronome click in timed runs</label>
+      <label><input type="checkbox" id="optNames" checked> Note names on the falling notes</label>
+      <label><input type="checkbox" id="optAuto" checked> Go on to the next drill by itself after 3 seconds</label>
+      <label>Volume <input type="range" id="optVol" min="0" max="1" step="0.05"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Progress</legend>
+      <div class="row">
+        <button type="button" id="btnExport">Save progress to a file</button>
+        <button type="button" id="btnImportProg">Load progress file</button>
+        <button type="button" id="btnResetSong" class="danger">Restart this song</button>
+      </div>
+    </fieldset>
+    <div class="row end"><button class="primary">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgImport">
+  <form method="dialog">
+    <h2>Import a MIDI song</h2>
+    <p class="hint">KeyPath learns one line at a time. Pick the track with the tune; the top note of any chord is used.</p>
+    <label>Name <input type="text" id="impTitle"></label>
+    <label>Track <select id="impTrack"></select></label>
+    <label>Speed (beats per minute) <input type="number" id="impBpm" min="30" max="240"></label>
+    <p class="hint" id="impInfo"></p>
+    <div class="row end">
+      <button value="cancel">Cancel</button>
+      <button id="impOk" value="ok" class="primary">Add song</button>
+    </div>
+  </form>
+</dialog>
+
+<input type="file" id="fileMidi" accept=".mid,.midi,audio/midi" hidden>
+<input type="file" id="fileProg" accept=".json,application/json" hidden>
+
+<script src="js/notes.js"></script>
+<script src="js/songs.js"></script>
+<script src="js/midifile.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/input.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
